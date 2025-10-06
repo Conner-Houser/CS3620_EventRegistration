@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+    <link rel="stylesheet" href="{% static 'events/styles.css' %}">
+</head>
+<body>
+    
+    <form action="/" method="POST">
+        {% csrf_token %}
+        
+        <div class="header">
+            <h1>Register For Events</h1>
+        </div>
+        
+        {% for field in form %}
+            <div class="form-control {% if field.errors %} errors {% endif %}">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <div>
+            <button class="submit" type="submit">Submit</button>
+        </div>
+    </form>
+</body>
+</html>

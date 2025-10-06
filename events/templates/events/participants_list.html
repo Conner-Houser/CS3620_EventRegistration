@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Participants</title>
+    <link rel="stylesheet" href="{% static 'events/styles.css' %}">
+</head>
+<body>
+    <div class="model">
+
+    
+    <h1>Registered Participants</h1>
+
+    <table>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Session</th>
+            <th>Dietary Preference</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for p in participants %}
+        <tr>
+            <td>{{ p.firstname }} {{ p.lastname }}</td>
+            <td>{{ p.email }}</td>
+            <td>{{ p.phonenumber }}</td>
+            <td>{{ p.get_sessions_display }}</td>
+            <td>{{ p.dietary_preferences }}</td>
+            <td>
+                <a href="{% url 'edit_participant' p.pk %}">Edit</a> |
+                <a href="{% url 'delete_participant' p.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center;">No participants registered yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+        <button class="return">
+            <a class="back-link" href="/">← Back to Registration</a>
+        </button>
+    
+    </div>
+</body>
+</html>
