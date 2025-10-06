@@ -9,7 +9,7 @@ from .models import Event
 
 # Create your views here.
 
-#Class based View
+#Class based View for event
 class EventView(View):
     def get(self, request):
         form = EventForm()
@@ -25,16 +25,18 @@ class EventView(View):
         return render(request, "events/event.html", { "form": form })
 
 
-
+#confirmation view
 def confirmation(request):
     return render(request, 'events/confirmation.html')
 
+#Registered Participant view
 class ParticipantListView(ListView):
     model = Event
     template_name = "events/participants_list.html"
     context_object_name = "participants"
     ordering = ["-id"]
 
+#Update Participant view
 class ParticpantUpdateView(UpdateView):
     model = Event
     form_class = EventForm
